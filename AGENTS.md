@@ -22,7 +22,7 @@
 
 | 경로 | 소유 | 변경 규칙 |
 |---|---|---|
-| `contracts/`, `platform/`, `ml/common/`, `services/app-api/`, `.github/` | 공동 | 상대 담당의 승인 필요 |
+| `contracts/`, `platform/`, `ml/common/`, `services/app-api/`, `.github/` | 공동 | 상대 담당에게 리뷰 자동 요청(CODEOWNERS), 각자 병합 |
 | `services/risk-api/`, `services/order-service/`, `services/settlement-service/`, `pipelines/batch/seller/`, `pipelines/streaming/seller/`, `ml/risk/`, `ml/seller/` | 리스크 (팀원 A) | CI 통과 후 셀프 병합 |
 | `services/session-consumer/`, `services/reco-api/`, `pipelines/batch/reco/`, `ml/reco/` | 추천 (팀원 B) | CI 통과 후 셀프 병합 |
 | `app/`, `analysis/`, `docs/` | 공동 | CI 통과 후 셀프 병합, 공통 컴포넌트 변경 시 상대에게 공유 |
@@ -56,7 +56,7 @@
   - 본문에 목적(왜), 추가 사항(무엇을), 관련 이슈를 적습니다.
   - 그 PR로 끝나는 이슈는 `Closes #번호`, 여러 PR에 걸친 이슈는 `Refs #번호`로 연결합니다.
   - PR 제목에는 이슈 번호를 넣지 않습니다. squash merge가 PR 번호를 자동으로 붙입니다.
-- **병합**: squash merge만 씁니다.
+- **병합**: squash merge만 씁니다. main에는 PR로만 반영하고, 작성자가 자기 PR을 직접 병합합니다. 공동 영역 PR은 상대 담당에게 리뷰가 자동으로 요청되지만 병합을 막지는 않습니다.
 - **라벨**: 도메인 `team:risk` · `team:reco` · `team:platform`, 유형 `type:feature` · `type:contract` · `type:experiment` · `type:release` · `type:request`, 장애 `ci-failure` · `incident`
 - **기록 위치** (기획안 19.6절): 결정 기록 `docs/adr/`, 검증 · 분석 결과 `docs/results/`, 회의록 `docs/meetings/`, 주간 보고 `docs/weekly/`, 장애 보고서 `docs/incidents/`, 각종 명세 `docs/specs/`
 
