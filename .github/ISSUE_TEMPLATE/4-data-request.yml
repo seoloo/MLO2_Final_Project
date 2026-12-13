@@ -1,0 +1,49 @@
+name: 데이터 요청
+description: 다른 도메인에 데이터나 필드를 요청합니다.
+labels: ["type:request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        흐름(기획안 19.4절): 요청하는 쪽이 이슈 생성 → 제공하는 쪽이 기능 흐름으로 처리 → 요청하는 쪽이 확인 후 닫음
+        위험 점수와 판정 사유는 리스크 도메인 밖으로 보내지 않습니다(기획안 2.3절).
+  - type: dropdown
+    id: from
+    attributes:
+      label: 요청하는 쪽
+      options:
+        - 리스크
+        - 추천
+        - 공통 기반
+    validations:
+      required: true
+  - type: dropdown
+    id: to
+    attributes:
+      label: 제공하는 쪽
+      options:
+        - 리스크
+        - 추천
+        - 공통 기반
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: 필요한 데이터
+      description: 필드, 단위, 갱신 주기
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: 용도
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: 필요 시점
+      placeholder: "예: 3주차"
+    validations:
+      required: true

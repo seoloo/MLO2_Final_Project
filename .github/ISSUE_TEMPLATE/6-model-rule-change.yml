@@ -1,0 +1,60 @@
+name: 모델 · 룰 변경
+description: 운영 모델 교체나 룰 기준값 변경을 요청합니다.
+labels: ["type:release"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        흐름(기획안 19.4절): 검증 리포트 → 섀도 배포 또는 기준값 적용 → 챔피언 교체 · 룰 버전 태그
+        개발한 담당이 검증 리포트를 쓰고, **개발하지 않은 담당이 리뷰**합니다. 결정은 ADR(`docs/adr/`)에 남깁니다.
+        이슈를 만든 뒤 오른쪽 **Labels**에서 도메인 라벨(`team:*`)을 직접 골라 주세요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 변경 종류
+      options:
+        - 모델 교체 (챔피언 · 챌린저)
+        - 룰 기준값 변경
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 변경 내용
+      placeholder: "예: R-02 구매자 신규성 기준 70% → 65%"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 근거
+    validations:
+      required: true
+  - type: input
+    id: report
+    attributes:
+      label: 검증 리포트 위치
+      description: 비교 기준, 지표와 신뢰구간, 영향 범위, 롤백 방법을 담은 리포트
+      placeholder: "docs/results/..."
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 영향 범위
+      description: 추가 인증 비율, 보류 판매자 수 등
+    validations:
+      required: true
+  - type: textarea
+    id: rollback
+    attributes:
+      label: 롤백 방법
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: 검증 리뷰 담당
+      description: 이 모델 · 룰을 개발하지 않은 담당
+    validations:
+      required: true

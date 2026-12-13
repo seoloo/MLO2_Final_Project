@@ -1,0 +1,9 @@
+# 공동 영역(기획안 19.5절, AGENTS.md 3장): 이 경로를 바꾸는 PR은 두 사람에게 리뷰가 요청됩니다.
+# 자기 도메인 경로는 적지 않습니다(CI 통과 후 셀프 병합).
+# main 브랜치 보호에서 "코드 주인 승인 필요"를 켜면 상대 승인 없이는 병합되지 않습니다(관리자는 우회 가능).
+
+/contracts/          @seoloo @GitJANG961013
+/platform/           @seoloo @GitJANG961013
+/ml/common/          @seoloo @GitJANG961013
+/services/app-api/   @seoloo @GitJANG961013
+/.github/            @seoloo @GitJANG961013

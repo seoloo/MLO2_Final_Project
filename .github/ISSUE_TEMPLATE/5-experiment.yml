@@ -1,0 +1,54 @@
+name: 실험
+description: 가설을 세우고 기한 안에 확인합니다.
+labels: ["type:experiment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        규칙(기획안 19.4절): 기한은 최대 3일입니다. 기한에 맞춰 결과를 댓글로 남기고 닫습니다.
+        다음 시도는 새 이슈로 열어 실험마다 가설과 결과가 한 쌍으로 남게 합니다.
+        이슈를 만든 뒤 오른쪽 **Labels**에서 도메인 라벨(`team:*`)을 직접 골라 주세요.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: 도메인
+      options:
+        - 리스크
+        - 추천
+        - 공통 기반
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: 가설
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: 비교 기준선
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: 성공 · 중단 기준
+    validations:
+      required: true
+  - type: dropdown
+    id: deadline
+    attributes:
+      label: 기한
+      options:
+        - 1일
+        - 2일
+        - 3일
+    validations:
+      required: true
+  - type: input
+    id: mlflow
+    attributes:
+      label: MLflow 실험 이름
+    validations:
+      required: false

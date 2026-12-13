@@ -1,0 +1,46 @@
+name: 버그
+description: 잘못 동작하는 것을 알립니다.
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이슈를 만든 뒤 오른쪽 **Labels**에서 도메인 라벨(`team:*`)을 직접 골라 주세요.
+        장애(서비스 중단, 데이터 손상)라면 `incident` 라벨도 붙여 주세요.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: 도메인
+      options:
+        - 리스크
+        - 추천
+        - 공통 기반
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 현상
+      description: 무엇이 잘못 동작하나요? 오류 메시지가 있으면 그대로 붙여 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법
+      placeholder: "1. make up\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 동작
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 영향 범위
+      description: 다른 도메인이나 데이터에 영향이 있나요?
+    validations:
+      required: false

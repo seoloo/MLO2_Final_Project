@@ -1,0 +1,56 @@
+name: 인터페이스 변경 요청
+description: 도메인 간 약속(Kafka 토픽, Redis 키, API) 변경을 요청합니다.
+labels: ["type:contract"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        흐름(기획안 19.4절): 변경 요청 이슈 → `contracts/` PR → 스키마 호환성 검사 → 새 버전 1주 병행 → 이전 버전 제거
+        승인: 이 인터페이스를 **사용하는 쪽** 담당. 수요일 인터페이스 회의 회의록에 남깁니다.
+  - type: dropdown
+    id: target
+    attributes:
+      label: 변경 대상
+      options:
+        - Kafka 토픽 스키마
+        - Redis 키 스키마
+        - API 명세
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 대상 이름
+      placeholder: "예: order.corrected, session_summary, risk-api"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 변경 내용과 이유
+    validations:
+      required: true
+  - type: dropdown
+    id: compat
+    attributes:
+      label: 호환성
+      description: 필드 삭제, 이름 · 타입 · 단위 변경은 새 버전으로, 의미가 바뀌면 새 필드나 새 토픽으로 냅니다.
+      options:
+        - 같은 버전 (선택 필드 추가)
+        - 새 버전 (호환이 깨지는 변경)
+    validations:
+      required: true
+  - type: input
+    id: consumer
+    attributes:
+      label: 사용하는 쪽
+      placeholder: "예: 추천 도메인 (세션 상태 컨슈머)"
+    validations:
+      required: true
+  - type: input
+    id: overlap
+    attributes:
+      label: 병행 기간 (새 버전일 때)
+      placeholder: "예: 1주"
+    validations:
+      required: false

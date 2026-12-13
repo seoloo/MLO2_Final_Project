@@ -1,0 +1,64 @@
+name: 기능
+description: 새 기능이나 작업을 시작합니다.
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        착수 기준(기획안 19.3절): 완료 기준, 입력 데이터, 인터페이스 영향, 추정 공수를 모두 적어야 작업을 시작합니다.
+        이슈를 만든 뒤 오른쪽 **Labels**에서 도메인 라벨(`team:*`)을 직접 골라 주세요.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: 도메인
+      options:
+        - 리스크
+        - 추천
+        - 공통 기반
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 목적
+      description: 왜 이 작업이 필요한가요? 관련 WBS 번호가 있으면 함께 적어 주세요.
+      placeholder: "예: WBS 4.1 판정 API의 룰 스코어카드 구현"
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 기준
+      description: 무엇이 되면 이 이슈를 닫을 수 있나요?
+      placeholder: "- [ ] 판정 응답에 두 조치가 저장된다\n- [ ] 단위 테스트 통과"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: 입력 데이터
+      description: 작업에 필요한 데이터나 선행 작업
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: 인터페이스 영향
+      description: "`contracts/`(토픽 · Redis 키 · API)에 영향이 있으면 인터페이스 변경 요청 이슈를 따로 엽니다."
+      options:
+        - 없음
+        - 있음 (인터페이스 변경 요청 이슈를 함께 엶)
+    validations:
+      required: true
+  - type: dropdown
+    id: effort
+    attributes:
+      label: 추정 공수
+      description: 2일을 넘으면 이슈를 나눠 주세요.
+      options:
+        - 0.5일
+        - 1일
+        - 1.5일
+        - 2일
+    validations:
+      required: true
