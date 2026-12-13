@@ -1,0 +1,42 @@
+# 원본 · 생성 데이터 (기획안 19.5절: 저장소에는 집계 결과만)
+data/
+
+# 비밀값 (예시 파일만 커밋)
+.env
+.env.*
+!.env.example
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow 로컬 기록
+mlruns/
+mlartifacts/
+
+# Node · Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# 로그
+*.log
+
+# OS · 에디터
+.DS_Store
+Thumbs.db
+.idea/
