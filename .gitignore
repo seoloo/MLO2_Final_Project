@@ -40,3 +40,6 @@ web-build/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Office 잠금 파일 (Excel · Word를 열면 생기는 임시 파일)
+~$*
