@@ -5,27 +5,35 @@
 
 ## 1. 기준 문서
 
-- 기준 기획안: `docs/plan/2026-12-10_개정_기획안.md` (요약본: 같은 폴더의 `_요약본.md`)
-- `docs/plan/초기 기획안.md`는 개정 기획안으로 대체되었습니다. 참고용으로만 읽습니다.
-- 이 규칙은 개정 기획안을 바탕으로 합니다. 기획안이 바뀌면 이 파일도 함께 고칩니다.
+- 기준 기획안: `docs/plan/2026-12-15_기획안.md`
+- `docs/plan/2026-12-10_기획안.md`는 2026-12-15 기획안으로 대체되었고, `docs/plan/초기 기획안.md`는 2026-12-10 기획안으로 대체되었습니다. 둘 다 참고용으로만 읽습니다.
+- 이 규칙은 2026-12-15 기획안을 바탕으로 합니다. 기획안이 바뀌면 이 파일도 함께 고칩니다.
 - 기획안과 다르게 해야 할 것 같으면 작업하기 전에 사람에게 먼저 확인합니다.
 
 ## 2. 프로젝트 개요
 
 - 패션 오픈마켓 간편결제 플랫폼: 결제 단계 FDS, 판매자 정산 위험 분석, 상품 추천을 한 플랫폼에서 다룹니다.
-- 팀원 2명, 8주. 팀원 A는 리스크 도메인 · 모델 운영 · 분석 · BI, 팀원 B는 생성기 · 추천 도메인 · 모니터링 · 앱 완성을 맡습니다 (기획안 3장).
+- 팀원 2명, 9주(2026-12-29 ~ 2027-02-23, 중간 발표 2027-01-22, 최종 제출 2027-02-19, 최종 발표 2027-02-23).
+- 나누는 원칙: 기반(설치 · 운영)은 역할로, 그 위의 잡 · DAG · 서비스 · 실험은 도메인으로 나눕니다. 두 사람이 각자 자기 도메인의 MLOps를 끝까지 구성합니다 (기획안 3장).
+  - **호현(리스크 도메인)**: 백엔드(FastAPI 공통 템플릿, risk-api · order-service · settlement-service · app-api), DB 스키마 · 마이그레이션, 생성기 · 재생기, 상품 태그 · 이미지, 결제 FDS, 판매자 정산 위험, 리스크 실시간 파이프라인, 리스크 MLOps, 외부 확인, 분석 · BI
+  - **기욱(추천 도메인 · 앱 · 인프라)**: 고객 앱 · 운영 콘솔, 인프라(k8s · Helm · Kafka/Redis/Spark/Airflow/MLflow/PostgreSQL 배포, CI), 모니터링, 추천 도메인, 추천 실시간 파이프라인, 추천 MLOps, 캡처 이미지 검색(후순위)
+- 배포는 Kubernetes(로컬 클러스터 + AWS EC2 k3s, Helm)가 기본이고, Docker Compose는 대체용입니다 (기획안 17.2절).
 - 현재 상태: 프로젝트 시작 전 기틀을 세팅하는 단계이며, 아직 코드는 없습니다. 진행 상황은 GitHub 이슈 #1을 봅니다.
 
-## 3. 저장소 구조와 소유 (기획안 19.5절)
+## 3. 저장소 구조와 소유 (기획안 18.3절)
 
-폴더는 필요한 작업을 할 때 기획안 19.5절 구조대로 만듭니다. 임의로 다른 최상위 폴더를 만들지 않습니다.
+폴더는 필요한 작업을 할 때 2026-12-10 기획안(`docs/plan/2026-12-10_기획안.md`) 19.5절의 폴더 구조대로 만듭니다. 임의로 다른 최상위 폴더를 만들지 않습니다.
 
-| 경로 | 소유 | 변경 규칙 |
-|---|---|---|
-| `contracts/`, `platform/`, `ml/common/`, `services/app-api/`, `.github/` | 공동 | 상대 담당에게 리뷰 자동 요청(CODEOWNERS), 각자 병합 |
-| `services/risk-api/`, `services/order-service/`, `services/settlement-service/`, `pipelines/batch/seller/`, `pipelines/streaming/seller/`, `ml/risk/`, `ml/seller/` | 리스크 (팀원 A) | CI 통과 후 셀프 병합 |
-| `services/session-consumer/`, `services/reco-api/`, `pipelines/batch/reco/`, `ml/reco/` | 추천 (팀원 B) | CI 통과 후 셀프 병합 |
-| `app/`, `analysis/`, `docs/` | 공동 | CI 통과 후 셀프 병합, 공통 컴포넌트 변경 시 상대에게 공유 |
+| 경로 | 소유 | 주로 작성 | 변경 규칙 |
+|---|---|---|---|
+| `contracts/`, `ml/common/`, `.github/` | 공동 | 변경을 요청한 쪽(`.github/`는 기욱) | 상대 담당에게 리뷰 자동 요청(CODEOWNERS), 각자 병합 |
+| `platform/` | 공동 | 생성기 · 재생기(`platform/generator/`, `platform/replayer/`)는 호현, 그 외 실행 환경 · 관측(`platform/observability/` 등)은 기욱 | 상대 담당에게 리뷰 자동 요청(CODEOWNERS), 각자 병합 |
+| `services/app-api/` | 공동 | 호현 | 상대 담당에게 리뷰 자동 요청(CODEOWNERS), 각자 병합 |
+| `services/risk-api/`, `services/order-service/`, `services/settlement-service/`, `pipelines/batch/seller/`, `pipelines/streaming/seller/`, `ml/risk/`, `ml/seller/` | 리스크 | 호현 | CI 통과 후 셀프 병합 |
+| `services/session-consumer/`, `services/reco-api/`, `pipelines/batch/reco/`, `ml/reco/` | 추천 | 기욱 | CI 통과 후 셀프 병합 |
+| `app/` | 공동 | 기욱 | CI 통과 후 셀프 병합, 공통 컴포넌트 변경 시 상대에게 공유 |
+| `analysis/` | 공동 | 호현 | CI 통과 후 셀프 병합 |
+| `docs/` | 공동 | 각자 | CI 통과 후 셀프 병합 |
 
 - 단위 테스트는 각 서비스 · 잡 폴더 안의 `tests/`에, 계약 테스트와 E2E는 최상위 `tests/`에 둡니다.
 - 도메인 간 약속(Kafka 토픽 스키마, Redis 키 스키마, API 명세)은 `contracts/`에만 둡니다.
