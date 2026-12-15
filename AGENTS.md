@@ -50,9 +50,18 @@
 
 - `data/`와 원본 데이터(REES46, BC카드, AI Hub)는 커밋하지 않습니다. 저장소에는 집계 결과만 둡니다.
 - AI Hub 원천데이터는 외부 반출 불가 조건을 따릅니다.
-- 시험 전용 변형(holdout) 설정은 저장소 밖에 두고, 저장소에는 SHA-256 해시만 커밋합니다 (기획안 11.7절). 모델을 만든 담당이 시험 전용 변형을 보거나 만들지 않게 합니다.
+- 시험 전용 변형(holdout) 설정은 저장소 밖에 두고, 저장소에는 SHA-256 해시만 커밋합니다 (기획안 6.5절). 모델을 만든 담당이 시험 전용 변형을 보거나 만들지 않게 합니다.
 - `.env`, 키, 토큰은 커밋하지 않고 출력하지도 않습니다. 환경 변수 예시는 `.env.example`에 둡니다.
 - Tableau Public에는 생성 데이터와 집계 결과만 올립니다.
+- 보안 설계는 기획안 9장을 따릅니다. 코드에서 지킬 규칙은 아래와 같습니다.
+  - 비밀번호는 Argon2id 해시로만 저장합니다. 비밀번호, 토큰, 추가 인증 값, 계좌번호 전체는 로그에 남기지 않습니다.
+  - 카드번호 · CVC 입력 필드를 만들지 않습니다. 결제 수단은 토큰 ID로만 다룹니다.
+  - 결제 금액은 서버에서 상품 테이블로 계산하고, 앱이 보낸 금액을 그대로 쓰지 않습니다.
+  - 조회 API는 토큰의 사용자 ID로 소유자를 확인합니다. SQL은 파라미터 바인딩만 쓰고, 앱에서 `dangerouslySetInnerHTML`을 쓰지 않습니다.
+  - 서비스는 자기 PostgreSQL 역할과 Redis ACL 범위만 씁니다. 새 서비스 간 통신이 필요하면 NetworkPolicy 허용 목록에 추가합니다.
+  - 데이터 저장소와 관리 도구(MLflow, Airflow, Kafka UI)는 외부에 노출하지 않습니다.
+  - 서비스 비밀값은 k8s Secret으로만 주입합니다. 이미지는 Non-root로 실행하고, 외부 GitHub Action은 커밋 SHA로 고정합니다.
+  - Gitleaks · Trivy 검사에 걸린 변경은 우회하지 않고 고칩니다. Trivy 예외는 `.trivyignore`에 사유와 함께 적습니다.
 
 ## 6. 협업 규칙 (기획안 19.3절)
 
@@ -75,9 +84,13 @@
 - 문서, 주석, 커밋 메시지, 이슈 · PR 본문은 한국어로 씁니다.
 - 이 파일에 없는 규칙이 필요해 보이면 임의로 정하지 않고 제안만 합니다.
 
-## 8. 기술 스택 (기획안 18장)
+## 8. 기술 스택 (기획안 5.1절)
 
-Python(FastAPI, Polars, PySpark, LightGBM, SHAP, MLflow), Kafka, Redis, PostgreSQL, DuckDB, Airflow, Spark Structured Streaming, React Native(Expo, TypeScript), Docker Compose, GitHub Actions, pytest, Prometheus · Grafana, Tableau
+- 실행 환경: Kubernetes(로컬 kind 또는 k3d, AWS EC2 k3s), Helm, 대체용 Docker Compose
+- 데이터 · ML: Python(FastAPI, Polars, PySpark, LightGBM, SHAP, MLflow), Kafka(Strimzi), Redis, PostgreSQL, DuckDB, Airflow, Spark Structured Streaming
+- 앱: React Native(Expo, TypeScript, Expo Router), Expo SecureStore
+- CI/CD · 운영: GitHub Actions, pytest, ruff, Prometheus · Grafana, Locust, Tableau
+- 보안: Argon2id, JWT, NetworkPolicy, Ingress(Traefik), cert-manager, Gitleaks, Trivy, Dependabot
 
 ## 9. 실행과 테스트
 
